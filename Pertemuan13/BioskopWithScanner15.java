@@ -4,26 +4,53 @@ import java.util.Scanner;
 public class BioskopWithScanner15 {
     public static void main(String[] args) {
         Scanner Raffa = new Scanner(System.in);
-
-        int baris, kolom;
+        int baris, kolom, menu;
         String nama, pilihan;
         String[][] penonton = new String[4][2];
 
         while (true) {
-            System.out.print("Masukkan nama:    ");
-            nama = Raffa.nextLine();
-            System.out.print("Masukkan baris:   ");
-            baris = Raffa.nextInt();
-            System.out.print("Masukkan kolom:   ");
-            kolom = Raffa.nextInt();
+            System.out.println("\n=== MENU BIOSKOP ===");
+            System.out.println("1. Input data penonton");
+            System.out.println("2. Tampilkan daftar penonton");
+            System.out.println("3. Exit");
+            System.out.print("Pilih menu (1-3): ");
+            menu = Raffa.nextInt();
+            Raffa.nextLine();
 
-            penonton[baris - 1][kolom - 1] = nama;
+            if (menu == 1) {
+                while (true) {
+                    System.out.print("Masukkan nama: ");
+                    nama = Raffa.nextLine();
+                    System.out.print("Masukkan baris: ");
+                    baris = Raffa.nextInt();
+                    System.out.print("Masukkan kolom: ");
+                    kolom = Raffa.nextInt();
+                    Raffa.nextLine();
 
-            System.out.print("Input penonton lainnya? (y/n): ");
-            pilihan = Raffa.nextLine();
+                    penonton[baris - 1][kolom - 1] = nama;
 
-            if (pilihan.equalsIgnoreCase("n"))
-            break;
+                    System.out.print("Input penonton lainnya? (y/n): ");
+                    pilihan = Raffa.nextLine();
+                    if (pilihan.equalsIgnoreCase("n")) {
+                        break;
+                    }
+                }
+            } else if (menu == 2) {
+                System.out.println("\n=== DAFTAR PENONTON ===");
+                for (int i = 0; i < penonton.length; i++) {
+                    System.out.print("Baris ke-" + (i + 1) + ": ");
+                    for (int j = 0; j < penonton[i].length; j++) {
+                        System.out.print(penonton[i][j] + (j < penonton[i].length - 1 ? ", " : ""));
+                    }
+                    System.out.println();
+                }
+            } else if (menu == 3) {
+                System.out.println("Terima kasih, program selesai.");
+                break;
+            } else {
+                System.out.println("Menu tidak valid!");
+            }
         }
+        Raffa.close();
     }
 }
