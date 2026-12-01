@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class BioskopWithScanner15 {
     public static void main(String[] args) {
-        Scanner Raffa = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         int baris, kolom, menu;
         String nama, pilihan;
         String[][] penonton = new String[4][2];
@@ -14,23 +14,25 @@ public class BioskopWithScanner15 {
             System.out.println("2. Tampilkan daftar penonton");
             System.out.println("3. Exit");
             System.out.print("Pilih menu (1-3): ");
-            menu = Raffa.nextInt();
-            Raffa.nextLine();
+            menu = sc.nextInt();
+            sc.nextLine();
 
             if (menu == 1) {
                 while (true) {
                     System.out.print("Masukkan nama: ");
-                    nama = Raffa.nextLine();
+                    nama = sc.nextLine();
 
                     while (true) {
                         System.out.print("Masukkan baris (1-4): ");
-                        baris = Raffa.nextInt();
+                        baris = sc.nextInt();
                         System.out.print("Masukkan kolom (1-2): ");
-                        kolom = Raffa.nextInt();
-                        Raffa.nextLine();
+                        kolom = sc.nextInt();
+                        sc.nextLine();
 
                         if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
                             System.out.println("Nomor baris atau kolom tidak tersedia! Silakan masukkan ulang.");
+                        } else if (penonton[baris - 1][kolom - 1] != null) {
+                            System.out.println("Kursi pada baris " + baris + " kolom " + kolom + " sudah terisi! Pilih kursi lain.");
                         } else {
                             penonton[baris - 1][kolom - 1] = nama;
                             break;
@@ -38,7 +40,7 @@ public class BioskopWithScanner15 {
                     }
 
                     System.out.print("Input penonton lainnya? (y/n): ");
-                    pilihan = Raffa.nextLine();
+                    pilihan = sc.nextLine();
                     if (pilihan.equalsIgnoreCase("n")) {
                         break;
                     }
@@ -59,6 +61,6 @@ public class BioskopWithScanner15 {
                 System.out.println("Menu tidak valid!");
             }
         }
-        Raffa.close();
+        sc.close();
     }
 }
