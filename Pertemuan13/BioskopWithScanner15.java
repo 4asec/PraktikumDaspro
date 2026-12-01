@@ -21,13 +21,21 @@ public class BioskopWithScanner15 {
                 while (true) {
                     System.out.print("Masukkan nama: ");
                     nama = Raffa.nextLine();
-                    System.out.print("Masukkan baris: ");
-                    baris = Raffa.nextInt();
-                    System.out.print("Masukkan kolom: ");
-                    kolom = Raffa.nextInt();
-                    Raffa.nextLine();
 
-                    penonton[baris - 1][kolom - 1] = nama;
+                    while (true) {
+                        System.out.print("Masukkan baris (1-4): ");
+                        baris = Raffa.nextInt();
+                        System.out.print("Masukkan kolom (1-2): ");
+                        kolom = Raffa.nextInt();
+                        Raffa.nextLine();
+
+                        if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
+                            System.out.println("Nomor baris atau kolom tidak tersedia! Silakan masukkan ulang.");
+                        } else {
+                            penonton[baris - 1][kolom - 1] = nama;
+                            break;
+                        }
+                    }
 
                     System.out.print("Input penonton lainnya? (y/n): ");
                     pilihan = Raffa.nextLine();
