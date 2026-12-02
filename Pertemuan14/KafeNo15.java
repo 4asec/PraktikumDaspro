@@ -1,6 +1,7 @@
 package Pertemuan14;
 import java.util.Scanner;
 
+// Uji pelanggan Budi, member, pukul 15
 public class KafeNo15 {
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
