@@ -41,6 +41,15 @@ public class KafeNo15 {
 
         System.out.println();
         Menu(nama, isMember, jam);
+
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = Raffa.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = Raffa.nextInt();
+
+        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+
         Raffa.close();
     }
 }
