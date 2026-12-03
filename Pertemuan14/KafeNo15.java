@@ -1,4 +1,5 @@
 package Pertemuan14;
+// Nomor 5: import java.util.Scanner diletakkan sebelum deklarasi class
 import java.util.Scanner;
 
 public class KafeNo15 {
