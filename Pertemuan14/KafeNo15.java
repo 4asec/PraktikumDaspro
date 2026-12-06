@@ -90,7 +90,11 @@ public class KafeNo15 {
         String kodePromo = Raffa.nextLine();
 
         int besarDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
-        System.out.println("Total diskon (promo + member): Rp" + besarDiskon);
+        int totalBayar = totalKeseluruhan - besarDiskon;
+
+        System.out.println("\nTotal harga        : Rp" + totalKeseluruhan);
+        System.out.println("Besar diskon       : Rp" + besarDiskon);
+        System.out.println("Total harus dibayar: Rp" + totalBayar);
 
         Raffa.close();
     }
