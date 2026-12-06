@@ -28,6 +28,18 @@ public class KafeNo15 {
         return hargaTotal;
     }
 
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+        if (kodePromo.equals("DISKON50")) {
+            diskonPromo = (total * 50) / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskonPromo = (total * 30) / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+        return diskonPromo;
+    }
+
     public static void main(String[] args) {
         Scanner Raffa = new Scanner(System.in);
 
@@ -68,7 +80,12 @@ public class KafeNo15 {
             }
         }
 
-        System.out.println("Total keseluruhan pesanan Anda: Rp" + totalKeseluruhan);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = Raffa.nextLine();
+
+        int besarDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
+        System.out.println("Besar diskon promo: Rp" + besarDiskon);
+
         Raffa.close();
     }
 }
