@@ -44,8 +44,17 @@ public class KafeNo15 {
 
         int totalKeseluruhan = 0;
         while (true) {
-            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-            int pilihanMenu = Raffa.nextInt();
+            int pilihanMenu;
+            while (true) {
+                System.out.print("\nMasukkan nomor menu yang ingin Anda pesan (1-6): ");
+                pilihanMenu = Raffa.nextInt();
+                if (pilihanMenu >= 1 && pilihanMenu <= 6) {
+                    break;
+                } else {
+                    System.out.println("Menu tidak tersedia");
+                }
+            }
+
             System.out.print("Masukkan jumlah item yang ingin dipesan: ");
             int banyakItem = Raffa.nextInt();
 
