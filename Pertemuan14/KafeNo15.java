@@ -47,8 +47,9 @@ public class KafeNo15 {
         System.out.print("Masukkan jumlah item yang ingin dipesan: ");
         int banyakItem = Raffa.nextInt();
 
-        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        // 2a: Dipanggil tanpa menyimpan ke variabel totalBayar
+        hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+        System.out.println("Fungsi dipanggil tanpa menyimpan nilai kembalian.");
 
         Raffa.close();
     }
