@@ -37,7 +37,13 @@ public class KafeNo15 {
         } else {
             System.out.println("Kode promo invalid");
         }
-        return diskonPromo;
+
+        int diskonMember = 0;
+        if (isMember) {
+            diskonMember = (total * 10) / 100;
+        }
+
+        return diskonPromo + diskonMember;
     }
 
     public static void main(String[] args) {
@@ -84,7 +90,7 @@ public class KafeNo15 {
         String kodePromo = Raffa.nextLine();
 
         int besarDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
-        System.out.println("Besar diskon promo: Rp" + besarDiskon);
+        System.out.println("Total diskon (promo + member): Rp" + besarDiskon);
 
         Raffa.close();
     }
