@@ -25,7 +25,7 @@ public class KafeNo15 {
     public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
-        // 2b: baris return hargaTotal dihapus -> compile error
+        return hargaTotal;
     }
 
     public static void main(String[] args) {
@@ -42,14 +42,24 @@ public class KafeNo15 {
         System.out.println();
         Menu(nama, isMember, jam);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = Raffa.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = Raffa.nextInt();
+        int totalKeseluruhan = 0;
+        while (true) {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+            int pilihanMenu = Raffa.nextInt();
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = Raffa.nextInt();
 
-        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+            totalKeseluruhan += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
 
+            Raffa.nextLine();
+            System.out.print("Pesan menu lain? (y/n): ");
+            String lanjut = Raffa.nextLine();
+            if (!lanjut.equalsIgnoreCase("y")) {
+                break;
+            }
+        }
+
+        System.out.println("Total keseluruhan pesanan Anda: Rp" + totalKeseluruhan);
         Raffa.close();
     }
 }
