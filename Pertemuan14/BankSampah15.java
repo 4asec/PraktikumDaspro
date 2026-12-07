@@ -17,4 +17,12 @@ public class BankSampah15 {
             System.out.printf("Nasabah ke-%d : %.2f kg\n", (i + 1), setoran[i]);
         }
     }
+
+    static double totalSetoran(double[] setoran) {
+        double total = 0;
+        for (double s : setoran) {
+            total += s;
+        }
+        return total;
+    }
 }
