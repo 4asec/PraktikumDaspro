@@ -10,4 +10,11 @@ public class BankSampah15 {
         }
         return setoran;
     }
+
+    static void tampilSetoran(double[] setoran) {
+        System.out.println("\n=== DATA SETORAN NASABAH ===");
+        for (int i = 0; i < setoran.length; i++) {
+            System.out.printf("Nasabah ke-%d : %.2f kg\n", (i + 1), setoran[i]);
+        }
+    }
 }
