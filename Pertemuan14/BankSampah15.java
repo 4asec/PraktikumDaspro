@@ -25,4 +25,8 @@ public class BankSampah15 {
         }
         return total;
     }
+
+    static double hitungSaldo(double beratKg, double hargaPerKg) {
+        return beratKg * hargaPerKg;
+    }
 }
