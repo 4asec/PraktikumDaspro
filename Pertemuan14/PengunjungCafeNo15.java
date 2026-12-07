@@ -9,9 +9,7 @@ public class PengunjungCafeNo15 {
     }
 
     public static void main(String[] args) {
-        daftarPengunjung("Ali", "Budi", "Citra");
-        daftarPengunjung("Andi");
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
-        daftarPengunjung();
+        String[] tamu = {"Ali", "Budi", "Citra"};
+        daftarPengunjung(tamu);
     }
 }
