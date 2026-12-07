@@ -7,7 +7,10 @@ public class PengunjungCafeNo15 {
             System.out.println("- " + namaPengunjung[i]);
         }
     }
+
     public static void main(String[] args) {
         daftarPengunjung("Ali", "Budi", "Citra");
+        daftarPengunjung("Andi");
+        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
     }
 }
