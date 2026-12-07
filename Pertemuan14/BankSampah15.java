@@ -29,4 +29,14 @@ public class BankSampah15 {
     static double hitungSaldo(double beratKg, double hargaPerKg) {
         return beratKg * hargaPerKg;
     }
+
+    static int nasabahTerbanyak(double[] setoran) {
+        int idxMax = 0;
+        for (int i = 1; i < setoran.length; i++) {
+            if (setoran[i] > setoran[idxMax]) {
+                idxMax = i;
+            }
+        }
+        return idxMax;
+    }
 }
